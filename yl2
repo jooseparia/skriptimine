@@ -1,0 +1,24 @@
+#!/bin/bash
+
+echo "Tana on:"
+
+date +"%A, %d. %B %Y"
+echo
+
+echo "Kell on praegu:"
+
+date +"%H:%M:%S"
+
+echo
+echo "Aasta number:"
+date +"%Y"
+
+echo "Kuupäev päevade arvuna aastast alates:"
+date +"%j"  # päev aastas (001-366)
+
+echo
+echo "Nädalapäev number (1-7, kus 1 on esmaspäev):"
+date +"%u"
+
+echo "Nädal number aastas:"
+date +"%V"

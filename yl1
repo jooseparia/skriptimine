@@ -1,5 +1,9 @@
 #!/bin/bash
 kasutajanimi=user
 
-echo "Tere, $kasutajanimi"
+echo -n "Tere, "
+formatted_name="$(echo "${USER:0:1}" | tr '[:lower:]' '[:upper:]')${USER:1}"
+
+echo -n "$formatted_name"
 echo "!"
+

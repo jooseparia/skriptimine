@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Küsi grupi suurus
+echo -n "Sisesta grupi suurus (reisijate arv): "
+read grupi_suurus
+
+# Küsi bussikohtade arv
+echo -n "Sisesta kohtade arv ühes bussis: "
+read kohtade_arv
+
+# Kontrollime, et mõlemad on positiivsed täisarvud
+if ! [[ "$grupi_suurus" =~ ^[0-9]+$ ]] || [ "$grupi_suurus" -le 0 ]; then
+  echo "Palun sisesta positiivne täisarv grupi suuruseks."
+  exit 1
+fi
+
+if ! [[ "$kohtade_arv" =~ ^[0-9]+$ ]] || [ "$kohtade_arv" -le 0 ]; then
+  echo "Palun sisesta positiivne täisarv kohtade arvuks."
+  exit 1
+fi
+
+# Arvutame täisbusside arvu (täisarvuline jagamine)
+taisbusse=$(( grupi_suurus / kohtade_arv ))
+
+# Arvutame ülejäänud inimeste arvu (jääk)
+ulejaanud=$(( grupi_suurus % kohtade_arv ))
+
+# Kuvame tulemuse
+echo "Täielikult täidetud busse: $taisbusse"
+echo "Mahajäänud inimesi: $ulejaanud"

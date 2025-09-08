@@ -1,0 +1,27 @@
+#!/bin/bash
+
+echo -n "Sisesta ainepunktide arv (täisarv): "
+read ainepunktid
+
+echo -n "Sisesta nädalate arv (täisarv): "
+read nadalad
+
+# Kontroll täisarvude ja positiivsuse kohta
+if ! [[ "$ainepunktid" =~ ^[0-9]+$ ]] || [ "$ainepunktid" -le 0 ]; then
+  echo "Palun sisesta positiivne täisarv ainepunktide arvuks."
+  exit 1
+fi
+
+if ! [[ "$nadalad" =~ ^[0-9]+$ ]] || [ "$nadalad" -le 0 ]; then
+  echo "Palun sisesta positiivne täisarv nädalate arvuks."
+  exit 1
+fi
+
+kogutunnid=$(( ainepunktid * 26 ))
+
+# Ülespoole ümardamine kasutades bc
+# (kogutunnid / nädalad + 0.9)/1 ümardab alati üles
+uhe_nadala_ajalugu=$(echo "($kogutunnid / $nadalad + 0.9)/1" | bc)
+
+echo "Uhe nadala eeldatav ajakulu on $uhe_nadala_ajalugu tundi."
+

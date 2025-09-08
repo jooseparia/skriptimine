@@ -1,9 +1,14 @@
 #!/bin/bash
-kasutajanimi=user
 
-echo -n "Tere, "
-formatted_name="$(echo "${USER:0:1}" | tr '[:lower:]' '[:upper:]')${USER:1}"
+# Küsi kasutaja ees- ja perenimi ning tervitada
 
-echo -n "$formatted_name"
-echo "!"
+echo -n "Sisesta oma ees- ja perenimi: "
+read eesnimi perenimi
 
+# Kas molemad nimed sisestatud?
+if [ -z "$eesnimi" ] || [ -z "$perenimi" ]; then
+  echo "Palun sisesta nii ees- kui perenimi."
+  exit 1
+fi
+
+echo "Tere tulemast, $eesnimi $perenimi"

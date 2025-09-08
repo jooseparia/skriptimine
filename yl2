@@ -1,24 +1,10 @@
 #!/bin/bash
 
-echo "Tana on:"
+aasta=2016
 
-date +"%A, %d. %B %Y"
-echo
+president="Kersti Kaljulaid"
 
-echo "Kell on praegu:"
+lause_keskosa=". aastal valiti Eesti presidendiks "
+lause="$aasta$lause_keskosa$president"
 
-date +"%H:%M:%S"
-
-echo
-echo "Aasta number:"
-date +"%Y"
-
-echo "Kuupäev päevade arvuna aastast alates:"
-date +"%j"  # päev aastas (001-366)
-
-echo
-echo "Nädalapäev number (1-7, kus 1 on esmaspäev):"
-date +"%u"
-
-echo "Nädal number aastas:"
-date +"%V"
+echo "$lause"
